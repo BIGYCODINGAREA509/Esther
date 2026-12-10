@@ -148,7 +148,7 @@
     function show(id){sections.forEach(s=>document.getElementById(s).classList.toggle("hidden",s!==id));}
     const hour = new Date().getHours();
     document.getElementById("greeting").textContent =
-      (hour >= 12 ? "Bonsoir Esther, je t'ai construit ça." : "Bonjour Esther, je t'ai construit ça.");
+      (hour >= 12 ? "Bonsoir Esther, j'espere que tout va bien!" : "Bonjour Esther, j'espere que tout va bien!");
     document.getElementById("continueBtn").addEventListener("click",()=>show("question"));
 
     const noBtn=document.getElementById("noBtn");
