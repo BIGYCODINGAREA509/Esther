@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d28d9">
+  <title>Une petite surprise pour Esther</title>
+  <style>
+    :root{--purple:#7c3aed;--deep:#4c1d95;--pale:#f5efff;--ink:#35234d}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;overflow-x:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+      background:radial-gradient(circle at 15% 15%,#fff 0,#f7f0ff 35%,#e9d8ff 100%);
+      display:grid;place-items:center;padding:24px}
+    .card{width:min(100%,520px);position:relative;text-align:center;background:rgba(255,255,255,.88);
+      border:1px solid rgba(124,58,237,.16);border-radius:28px;padding:38px 26px 34px;
+      box-shadow:0 22px 70px rgba(76,29,149,.14);backdrop-filter:blur(10px);z-index:2}
+    .profile{width:116px;height:116px;border-radius:50%;padding:5px;margin:0 auto 24px;
+      background:linear-gradient(135deg,#c4a1ff,#6d28d9);box-shadow:0 8px 25px #7c3aed35}
+    .profile img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid white}
+    h1{font-size:clamp(1.65rem,5vw,2.2rem);color:var(--deep);margin:8px 0 12px;line-height:1.2}
+    p{font-size:1.05rem;line-height:1.65;margin:10px 0 22px}
+    button,select{font:inherit}
+    .btn{border:0;border-radius:999px;padding:13px 27px;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px #6d28d933}
+    .primary{color:white;background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+    .secondary{color:var(--deep);background:#eee4ff;border:1px solid #d9c5ff}
+    .choices{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:25px;min-height:54px}
+    #noBtn{position:relative}
+    .time-wrap{margin:24px auto 18px;max-width:280px;text-align:left}
+    label{display:block;font-weight:650;margin-bottom:9px;color:var(--deep)}
+    select{width:100%;padding:13px 15px;border:1px solid #d8c4fa;border-radius:14px;background:#fff;color:var(--ink);outline-color:var(--purple)}
+    .hidden{display:none!important}
+    .loader{width:42px;height:42px;border:4px solid #e8dcfb;border-top-color:var(--purple);border-radius:50%;margin:24px auto;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .heart{position:fixed;color:#a78bfa;opacity:.55;pointer-events:none;z-index:1;animation:float 7s ease-in-out infinite}
+    .heart:before{content:"♥";font-size:24px;text-shadow:0 4px 12px #8b5cf644}
+    .heart:nth-child(1){left:8%;top:18%;animation-delay:-1s}
+    .heart:nth-child(2){right:10%;top:25%;animation-delay:-3s}
+    .heart:nth-child(3){left:15%;bottom:13%;animation-delay:-4s}
+    .heart:nth-child(4){right:14%;bottom:10%;animation-delay:-2s}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-22px) rotate(8deg)}}
+    .surprise-heart{font-size:66px;color:#8b5cf6;display:inline-block;animation:heartbeat 1s ease-in-out infinite}
+    @keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+    .sparkle{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+    .sparkle i{position:absolute;width:7px;height:7px;border-radius:50%;background:#a78bfa;animation:burst 1.8s ease-out forwards}
+    @keyframes burst{0%{transform:translate(0,0) scale(.2);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+    .small{font-size:.9rem;color:#806b99;margin-top:18px}
+    @media(max-width:420px){.card{padding:32px 20px}.btn{padding:12px 23px}}
+  </style>
+</head>
+<body>
+  <span class="heart"></span><span class="heart"></span><span class="heart"></span><span class="heart"></span>
+  <main class="card">
+    <section id="welcome">
+      <div class="profile"><img src="Image1.jpg" alt="Photo de profil"></div>
+      <h1 id="greeting">Bonjour Esther, je t'ai construit ça.</h1>
+      <p>J'ai préparé une petite attention rien que pour toi.</p>
+      <button class="btn primary" id="continueBtn">Continuer</button>
+    </section>
+
+    <section id="question" class="hidden">
+      <h1>On peut toujours se voir demain&nbsp;?</h1>
+      <p>Ça me ferait vraiment plaisir de passer un moment avec toi.</p>
+      <div class="choices">
+        <button class="btn primary" id="yesBtn">Oui</button>
+        <button class="btn secondary" id="noBtn">Non</button>
+      </div>
+    </section>
+
+    <section id="timeSection" class="hidden">
+      <h1>Super, Esther&nbsp;!</h1>
+      <p>À quelle heure aimerais-tu que notre rendez-vous ait lieu&nbsp;?</p>
+      <div class="time-wrap">
+        <label for="meetingTime">Choisis l'heure du rendez-vous</label>
+        <select id="meetingTime">
+          <option value="10h00">10h00</option><option value="11h00">11h00</option>
+          <option value="12h00">12h00</option><option value="13h00">13h00</option>
+          <option value="14h00">14h00</option><option value="15h00">15h00</option>
+          <option value="16h00">16h00</option><option value="17h00">17h00</option>
+          <option value="18h00">18h00</option><option value="19h00">19h00</option>
+        </select>
+      </div>
+      <button class="btn primary" id="nextBtn">Suivant</button>
+    </section>
+
+    <section id="loadingSection" class="hidden">
+      <div class="loader"></div>
+      <h1>Alexis réfléchit si l'heure lui conviendra&nbsp;!</h1>
+      <p>Un petit instant...</p>
+    </section>
+
+    <section id="answerSection" class="hidden">
+      <h1>Oui, c'est parfait cette heure&nbsp;!</h1>
+      <p>Et j'aimerais qu'on passe un bon moment ensemble&nbsp;!<br>Je t'ai réservé quelque chose&nbsp;!</p>
+      <button class="btn primary" id="seeBtn">Voir la chose&nbsp;!</button>
+    </section>
+
+    <section id="surpriseSection" class="hidden">
+      <div class="surprise-heart">♥</div>
+      <h1>C'est une surprise&nbsp;!</h1>
+      <p>J'espère qu'elle te fera sourire.</p>
+      <p class="small">Tu vas être redirigée vers WhatsApp...</p>
+    </section>
+  </main>
+  <script>
+    const sections = ["welcome","question","timeSection","loadingSection","answerSection","surpriseSection"];
+    function show(id){sections.forEach(s=>document.getElementById(s).classList.toggle("hidden",s!==id));}
+    const hour = new Date().getHours();
+    document.getElementById("greeting").textContent =
+      (hour >= 12 ? "Bonsoir Esther, je t'ai construit ça." : "Bonjour Esther, je t'ai construit ça.");
+    document.getElementById("continueBtn").addEventListener("click",()=>show("question"));
+    const noBtn=document.getElementById("noBtn");
+    function moveNo(){
+      const maxX=Math.max(20,window.innerWidth- noBtn.getBoundingClientRect().width-30);
+      const maxY=Math.max(20,window.innerHeight- noBtn.getBoundingClientRect().height-30);
+      noBtn.style.position="fixed";
+      noBtn.style.left=Math.max(12,Math.random()*maxX)+"px";
+      noBtn.style.top=Math.max(12,Math.random()*maxY)+"px";
+    }
+    noBtn.addEventListener("mouseenter",moveNo);
+    noBtn.addEventListener("touchstart",e=>{e.preventDefault();moveNo();},{passive:false});
+    noBtn.addEventListener("click",moveNo);
+    document.getElementById("yesBtn").addEventListener("click",()=>show("timeSection"));
+    document.getElementById("nextBtn").addEventListener("click",()=>{
+      show("loadingSection");
+      setTimeout(()=>show("answerSection"),5000);
+    });
+    function celebrate(){
+      const layer=document.createElement("div");layer.className="sparkle";document.body.appendChild(layer);
+      for(let i=0;i<42;i++){
+        const dot=document.createElement("i");
+        dot.style.left="50%";dot.style.top="50%";
+        dot.style.setProperty("--x",(Math.random()*window.innerWidth-window.innerWidth/2)+"px");
+        dot.style.setProperty("--y",(Math.random()*window.innerHeight-window.innerHeight/2)+"px");
+        dot.style.animationDelay=(Math.random()*.35)+"s";layer.appendChild(dot);
+      }
+      setTimeout(()=>layer.remove(),2300);
+    }
+    document.getElementById("seeBtn").addEventListener("click",()=>{
+      show("surpriseSection");celebrate();
+      setTimeout(()=>{
+        const message=encodeURIComponent("J'espère que ta surprise en vaut la peine Alexis!");
+        window.location.href="https://wa.me/50955679002?text="+message;
+      },5000);
+    });
+  </script>
+</body>
+</html>
